@@ -1,0 +1,11 @@
+@FullStack.Api_HostAddress = http://localhost:5201
+
+GET {{FullStack.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{FullStack.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,278 @@
+:root {
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  color: #172033;
+  background: #f5f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  width: min(100%, 720px);
+  padding: clamp(28px, 6vw, 56px);
+  border: 1px solid #e3e8f2;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgb(34 53 89 / 9%);
+}
+
+.eyebrow {
+  margin: 0 0 14px;
+  color: #5368d8;
+  font-size: 0.75rem;
+  font-weight: 750;
+  letter-spacing: 0.14em;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+
+.intro {
+  margin: 18px 0 28px;
+  color: #667085;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.input-group {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.input-group label {
+  color: #38425b;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d6dcea;
+  border-radius: 10px;
+  color: inherit;
+  font: inherit;
+  outline: none;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.input-group input:focus {
+  border-color: #5368d8;
+  box-shadow: 0 0 0 3px rgb(83 104 216 / 16%);
+}
+
+.field-hint {
+  color: #7a8497;
+  font-size: 0.8rem;
+}
+
+.form {
+  display: grid;
+  gap: 18px;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+button {
+  border: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 650;
+  transition:
+    background 150ms ease,
+    transform 150ms ease;
+}
+
+button:focus-visible {
+  outline: 3px solid rgb(83 104 216 / 35%);
+  outline-offset: 2px;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.primary-button,
+.secondary-button {
+  min-height: 44px;
+  padding: 11px 16px;
+}
+
+.primary-button {
+  background: #5368d8;
+  color: #fff;
+}
+
+.primary-button:hover {
+  background: #4257c6;
+}
+
+.secondary-button {
+  border: 1px solid #d6dcea;
+  background: #fff;
+  color: #38425b;
+}
+
+.secondary-button:hover {
+  background: #f5f7fb;
+}
+
+.notice {
+  margin: 0 0 18px;
+  padding: 16px;
+  border: 1px solid;
+  border-radius: 14px;
+  line-height: 1.5;
+}
+
+.success-notice {
+  border-color: #dcefe5;
+  background: #f2fbf6;
+  color: #17613c;
+}
+
+.error-notice {
+  border-color: #f2d8d8;
+  background: #fff7f7;
+  color: #9c2f2f;
+}
+
+.account-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 28px 0;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e8ecf3;
+}
+
+.account-bar > div,
+.customer-item > div:first-child {
+  display: grid;
+  gap: 5px;
+}
+
+.role-list,
+.customer-item span {
+  color: #7a8497;
+  font-size: 0.88rem;
+}
+
+.customer-form {
+  padding: 22px;
+  border: 1px solid #e3e8f2;
+  border-radius: 16px;
+  background: #fbfcfe;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+}
+
+.customer-list {
+  margin-top: 30px;
+}
+
+.customer-list > h2 {
+  margin-bottom: 12px;
+}
+
+.customer-list ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.customer-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid #e8ecf3;
+}
+
+.compact-actions {
+  flex-wrap: nowrap;
+}
+
+.text-button {
+  padding: 6px 8px;
+  background: transparent;
+  color: #5368d8;
+}
+
+.text-button:hover {
+  background: #f0f2ff;
+}
+
+.delete-button {
+  color: #b53838;
+}
+
+.delete-button:hover {
+  background: #fff0f0;
+}
+
+.empty-state {
+  color: #7a8497;
+}
+
+.hint {
+  margin: 24px 0 0;
+  color: #7a8497;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 520px) {
+  .customer-item,
+  .account-bar {
+    align-items: flex-start;
+  }
+
+  .customer-item {
+    flex-direction: column;
+  }
+}
+
+code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: #f0f2f7;
+  color: #38425b;
+  font-size: 0.88em;
+}
