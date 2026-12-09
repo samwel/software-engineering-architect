@@ -1,0 +1,14 @@
+@baseUrl = http://localhost:5260
+
+### Chat with Azure OpenAI
+POST {{baseUrl}}/api/chat
+Content-Type: application/json
+
+{
+  "messages": [
+    {
+      "role": "user",
+      "content": "What is Azure OpenAI?"
+    }
+  ]
+}
