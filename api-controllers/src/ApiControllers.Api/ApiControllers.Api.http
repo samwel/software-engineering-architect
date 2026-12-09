@@ -1,0 +1,109 @@
+@baseUrl = http://localhost:5240
+@customerEmail = customer@example.com
+@customerPassword = CustomerPass123
+@customerToken = {{customerLogin.response.body.accessToken}}
+@customerId = {{createCustomer.response.body.id}}
+@adminEmail = admin@example.com
+@adminPassword = replace-with-bootstrap-admin-password
+@adminToken = {{adminLogin.response.body.accessToken}}
+
+### Register a customer account
+# @name registerCustomer
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "{{customerEmail}}",
+  "password": "{{customerPassword}}"
+}
+
+### Log in and obtain a bearer token
+# @name customerLogin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{customerEmail}}",
+  "password": "{{customerPassword}}"
+}
+
+### Get the current account
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{customerToken}}
+
+### List customers visible to this account
+GET {{baseUrl}}/api/customers
+Authorization: Bearer {{customerToken}}
+
+### Create a customer owned by this account
+# @name createCustomer
+POST {{baseUrl}}/api/customers
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "name": "Alex Customer",
+  "email": "alex.customer@example.com"
+}
+
+### Get the created customer
+GET {{baseUrl}}/api/customers/{{customerId}}
+Authorization: Bearer {{customerToken}}
+
+### Update the created customer
+PUT {{baseUrl}}/api/customers/{{customerId}}
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "name": "Alex Updated",
+  "email": "alex.updated@example.com"
+}
+
+### Attempt to read a non-existent customer
+GET {{baseUrl}}/api/customers/999999
+Authorization: Bearer {{customerToken}}
+
+### Customer records require a valid name and email
+POST {{baseUrl}}/api/customers
+Authorization: Bearer {{customerToken}}
+Content-Type: application/json
+
+{
+  "name": "",
+  "email": "not-an-email"
+}
+
+### Log in as the bootstrapped administrator
+# @name adminLogin
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+
+### List all accounts (Admin only)
+GET {{baseUrl}}/api/admin/users
+Authorization: Bearer {{adminToken}}
+
+### Get the registered customer account (Admin only)
+GET {{baseUrl}}/api/admin/users/{{registerCustomer.response.body.userId}}
+Authorization: Bearer {{adminToken}}
+
+### Add a role (Admin only)
+POST {{baseUrl}}/api/admin/users/{{registerCustomer.response.body.userId}}/roles
+Authorization: Bearer {{adminToken}}
+Content-Type: application/json
+
+{
+  "role": "Staff"
+}
+
+### Delete a customer (Admin only)
+DELETE {{baseUrl}}/api/customers/{{customerId}}
+Authorization: Bearer {{adminToken}}
+
+### Health check
+GET {{baseUrl}}/api/health

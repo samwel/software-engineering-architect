@@ -88,3 +88,17 @@ and `Customer` are accepted.
 cd client
 npm.cmd run build
 ```
+
+## Standalone controller-based API
+
+The separate `api-controllers` project is a controller-based Customers API with
+repository and service layers, JWT authentication, EF Core, and Scalar API
+documentation. It complements the full-stack sample above; it does not replace
+`server\FullStack.Api`.
+
+See [api-controllers/README.md](api-controllers/README.md) for setup and
+security configuration. To run it from the repository root:
+
+```powershell
+dotnet run --project api-controllers\src\ApiControllers.Api
+```
