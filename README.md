@@ -105,6 +105,6 @@ dotnet run --project api-controllers\src\ApiControllers.Api
 
 ## Standalone Azure AI chat demo
 
-The [standalone Azure AI chat project](azure-ai-chat/README.md) is a small
-Azure OpenAI app. It keeps the Azure API key on the server and does not require
-the React customer app.
+The [standalone Azure AI chat project](azure-ai-chat/AzureAiChat.Api/README.md)
+is a small Azure OpenAI app. It keeps the Azure API key on the server and does
+not require the React customer app. See the [app setup guide](azure-ai-chat/README.md).
